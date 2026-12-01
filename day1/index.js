@@ -20,6 +20,9 @@ const main = () => {
 
     const sortedEntries = Object.entries(map).sort((entry1, entry2) => entry2[1] - entry1[1]);
     console.log('Part 1: ', sortedEntries[0][0] * sortedEntries[1][0] * sortedEntries[2][0]);
+
+    const lastIndex = sortedEntries.length - 1;
+    console.log('Part 2: ', sortedEntries[lastIndex][0] * sortedEntries[lastIndex - 1][0] * sortedEntries[lastIndex - 2][0]);
 }
 
 main();

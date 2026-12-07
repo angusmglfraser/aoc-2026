@@ -1,6 +1,22 @@
+const permute = (set, length, acc = ['']) => {
+    if (length === 0) {
+        return acc;
+    }
+    
+    let newAcc = [];
+    // for each entry in set
+    // add every entry onto every permutation that's in the buffer
+    set.values().forEach(letter => {
+        acc.forEach(str => {
+            newAcc.push(`${str}${letter}`);
+        })
+    })
+
+    return permute(set, length - 1, newAcc);
+}
+
 const getMinimumSubsequence = (input) => {
     const letters = new Set(input.split(''));
-    console.log(letters);
     if (letters.size === 1) {
         return 1;
     }
@@ -15,11 +31,30 @@ const getMinimumSubsequence = (input) => {
         }
     }
 
-    // const allowedLetters = new Set([...letters]);
-    // allowedLetters.delete('?');
-    // console.log({letters, allowedLetters});
+    const allowedLetters = new Set([...letters]);
+    allowedLetters.delete('?');
 
-    return 1
+    const expr = new RegExp(`^${input.replace(/\?/g, '.')}$`)
+    for (let i = 1; i <= input.length; i++) {
+        const base = input.substring(0, i);
+        const wildCardCount = base.match(/\?/g)?.length || 0;
+        const permutations = permute(allowedLetters, wildCardCount);
+
+        for (const p of permutations) {
+            let baseCopy = `${base}`;
+            for (let j = 0; j < p.length; j++) {
+                baseCopy = baseCopy.replace('?', p[j]);
+            }
+            const testString = Array.from({length: Math.ceil(input.length / i)}, () => baseCopy).join('').substring(0, input.length);
+            console.log('testing', {baseCopy, expr, testString})
+            if (testString.match(expr)) {
+                return i;
+            }
+        }
+
+    }
+
+    return -1
 }
 
-module.exports = {getMinimumSubsequence};
+module.exports = {getMinimumSubsequence, permute};

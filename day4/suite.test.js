@@ -1,4 +1,50 @@
-const { getMinimumSubsequence } = require("./getMinimumSubsequence");
+const { getMinimumSubsequence, permute } = require("./getMinimumSubsequence");
+
+describe('permute', () => {
+    it('base case', () => {
+        const set = new Set(['a', 'b', 'c', 'd']);
+        const actualResult = permute(set, 1);
+        ['a', 'b', 'c', 'd'].forEach(letter => {
+            expect(actualResult).toContain(letter);
+        })
+    })
+
+    it('longer permutations', () => {
+        const set = new Set(['a', 'b', 'c', 'd']);
+        const actualResult = permute(set, 3);
+        [
+            'aaa',
+            'aab',
+            'aac',
+            'aba',
+            'abb',
+            'abc',
+            'aca',
+            'acb',
+            'acc',
+            'baa',
+            'bab',
+            'bac',
+            'bba',
+            'bbb',
+            'bbc',
+            'bca',
+            'bcb',
+            'bcc',
+            'caa',
+            'cab',
+            'cac',
+            'cba',
+            'cbb',
+            'cbc',
+            'cca',
+            'ccb',
+            'ccc',
+        ].forEach(sequence => {
+            expect(actualResult).toContain(sequence);
+        })
+    })
+})
 
 describe('tests', (params) => {
     it('test case 1', () => {

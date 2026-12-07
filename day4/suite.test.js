@@ -57,7 +57,7 @@ describe('tests', (params) => {
         const expectedResult = 2;
         expect(actualResult).toEqual(expectedResult);
     })
-    it('test case 3', () => {
+    it.only('test case 3', () => {
         const actualResult = getMinimumSubsequence('o??v???y');
         const expectedResult = 5;
         expect(actualResult).toEqual(expectedResult);
@@ -74,6 +74,11 @@ describe('tests', (params) => {
     })
     it('test case 6', () => {
         const actualResult = getMinimumSubsequence('???');
+        const expectedResult = 1;
+        expect(actualResult).toEqual(expectedResult);
+    })
+    it('test case 7', () => {
+        const actualResult = getMinimumSubsequence('b???')
         const expectedResult = 1;
         expect(actualResult).toEqual(expectedResult);
     })

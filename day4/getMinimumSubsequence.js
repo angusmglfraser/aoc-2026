@@ -46,7 +46,6 @@ const getMinimumSubsequence = (input) => {
                 baseCopy = baseCopy.replace('?', p[j]);
             }
             const testString = Array.from({length: Math.ceil(input.length / i)}, () => baseCopy).join('').substring(0, input.length);
-            console.log('testing', {baseCopy, expr, testString})
             if (testString.match(expr)) {
                 return i;
             }

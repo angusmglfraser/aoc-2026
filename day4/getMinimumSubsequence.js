@@ -15,6 +15,8 @@ const permute = (set, length, acc = ['']) => {
     return permute(set, length - 1, newAcc);
 }
 
+// why the hell was i enumerating every possible solution and testing it out
+// instead of building up a solution from the input lmao
 const getMinimumSubsequence = (input) => {
     const letters = new Set(input.split(''));
     if (letters.size === 1) {

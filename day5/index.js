@@ -116,4 +116,53 @@ const main = () => {
     console.log('part 1: ', total)
 }
 
+const part2 = () => {
+    const buttons = getButtons();
+    const visitedValues = {};
+    const queue = [0];
+    
+    const getNextValues = (currentValue) => {
+        let result = [];
+        buttons.forEach(button => {
+            let candidate = 99999;
+            switch (button.method) {
+                case 'append':
+                    candidate = (currentValue * 10) + button.value;
+                    break;
+                    case 'multiply':
+                        candidate = currentValue * button.value;
+                        break;
+                    case 'divide':
+                        candidate = Math.floor(currentValue / button.value);
+                        break;
+                    case 'replace':
+                        candidate = Number(`${currentValue}`.replace(new RegExp(`${button.value[0]}`, 'g'), `${button.value[1]}`));
+                        break;
+                    case 'oct':
+                        candidate = Number(currentValue.toString(8));
+                        break;
+                    case 'backspace':
+                        candidate = Math.floor(currentValue / 10);
+            }
+
+            if (!visitedValues[candidate] && candidate < 10000) {
+                result.push(candidate);
+            }
+        });
+        return result;
+    }
+
+    while (queue.length > 0) {
+        const val = queue.pop();
+        if (visitedValues[val]) {
+            continue;
+        }
+        visitedValues[val] = true;
+        queue.push(...getNextValues(val));
+    }
+
+    console.log('part 2: ',Object.keys(visitedValues).map(x => Number(x)).reduce((acc, cur) => acc + cur, 0))
+}
+
 main()
+part2();

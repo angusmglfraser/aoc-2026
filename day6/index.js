@@ -100,10 +100,13 @@ const part2 = () => {
         }
     }
     
-    console.log(grid);
+    // console.log(grid);
+    grid.forEach(row => {
+        console.log(row.join(','))
+    })
 
     // find location of 1 2 and 3 to determine where we go from here 
 }
 
-part1();
+// part1();
 part2();
